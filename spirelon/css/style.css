@@ -580,14 +580,6 @@ section { padding: 7rem 0; }
   display: block; font-family: var(--font-display); font-size: 1.1rem; color: #fff; margin-bottom: 0.3rem;
 }
 .trailer-box__sub { font-size: 0.8rem; color: var(--text-dim); }
-/* Trailer is a <button> (two-click embed): reset button look, keep the card style */
-button.trailer-box { width: 100%; font: inherit; color: inherit; text-align: left; margin-bottom: 0; }
-button.trailer-box:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
-.trailer-embed { margin-bottom: 1rem; }
-.trailer-embed.is-playing { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; background: #000; border: 1px solid var(--border); }
-.trailer-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.trailer-note { font-size: 0.78rem; color: var(--text-dim); }
-.trailer-note a { color: var(--cyan); }
 
 .screenshots__grid {
   display: grid;
@@ -797,11 +789,6 @@ button.trailer-box:focus-visible { outline: 2px solid var(--cyan); outline-offse
   font-size: 0.875rem; color: var(--text-muted);
   line-height: 1.75; margin-bottom: 0.75rem;
 }
-.modal__box ul {
-  font-size: 0.875rem; color: var(--text-muted);
-  line-height: 1.75; margin: 0 0 0.75rem 1.25rem;
-}
-.modal__box li { margin-bottom: 0.25rem; }
 .modal__box a { color: var(--cyan); transition: color var(--t); }
 .modal__box a:hover { color: #fff; text-decoration: underline; }
 .modal__placeholder-warning {
@@ -866,7 +853,6 @@ button.trailer-box:focus-visible { outline: 2px solid var(--cyan); outline-offse
   flex: 1; min-height: 230px;
   position: relative; transform-style: preserve-3d;
   transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
-  will-change: transform;
 }
 .world-flip.is-flipped .world-flip__inner { transform: rotateY(180deg); }
 .world-flip__front, .world-flip__back {
@@ -894,38 +880,8 @@ button.trailer-box:focus-visible { outline: 2px solid var(--cyan); outline-offse
 }
 .world-flip__shot-ph span { font-size: 1.6rem; }
 .world-flip__shot-ph small { font-size: 0.6rem; color: var(--text-dim); text-align: center; line-height: 1.3; }
-.world-flip__shot {
-  width: 100%; flex: 1 1 0; min-height: 0;
-  object-fit: cover; border-radius: 10px;
-  display: block;
-}
 .flip-hint { display: block; font-size: 0.65rem; color: var(--text-dim); letter-spacing: 0.08em; margin-top: auto; padding-top: 0.75rem; text-align: center; }
 .world-flip__back .flip-hint { margin-top: 0; padding-top: 0; }
-
-/* ── Worlds Backdrop & Expanded Card ──────────────────────── */
-.worlds-backdrop {
-  position: fixed; inset: 0; z-index: 998;
-  background: rgba(8,8,18,0.88);
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.4s ease;
-}
-.worlds-backdrop.is-active { opacity: 1; pointer-events: all; }
-.world-flip.is-expanded { z-index: 999; perspective: none; }
-.world-flip.is-expanded .world-flip__inner { min-height: 0; height: 100%; }
-.world-flip.is-expanded .world-flip__back {
-  padding: 0; gap: 0;
-  box-shadow: 0 28px 90px rgba(0,0,0,0.75);
-}
-.world-flip.is-expanded .world-flip__back-name {
-  position: absolute; top: 0.7rem; left: 50%;
-  transform: translateX(-50%); z-index: 1;
-  background: rgba(0,0,0,0.5); padding: 0.2rem 0.8rem;
-  border-radius: 20px; white-space: nowrap;
-}
-.world-flip.is-expanded .world-flip__shot { border-radius: 0; }
-.world-flip.is-expanded .world-flip__back .flip-hint {
-  position: absolute; bottom: 0.6rem; width: 100%; padding: 0; margin: 0;
-}
 
 /* ── Character Ability Cycler ──────────────────────────────── */
 .char-ability-cycler { cursor: pointer; user-select: none; margin-top: 0.5rem; -webkit-tap-highlight-color: transparent; }
@@ -935,34 +891,3 @@ button.trailer-box:focus-visible { outline: 2px solid var(--cyan); outline-offse
 .char-ability-cycler__counter { font-family: var(--font-display); font-size: 0.58rem; color: var(--text-dim); letter-spacing: 0.1em; }
 .char-ability-cycler__hint { font-size: 0.62rem; color: var(--text-dim); transition: color var(--t); }
 .char-ability-cycler:hover .char-ability-cycler__hint { color: var(--text-muted); }
-
-/* ── Character Ability Pills (static, no cycler) ─────────── */
-.char-card__abilities { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.85rem; }
-.char-card__abilities .ability-pill { display: block; text-align: center; }
-
-/* Nav logo link ──────────────────────────────────────────── */
-a.nav__logo-studio { transition: opacity var(--t); }
-a.nav__logo-studio:hover { opacity: 0.7; }
-
-
-/* ── Character Lore Bullets ───────────────────────────────── */
-.char-card__lore {
-  list-style: none;
-  margin: 0.75rem 0 0.6rem;
-}
-.char-card__lore li {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  line-height: 1.55;
-  padding-left: 1.1rem;
-  position: relative;
-  margin-bottom: 0.2rem;
-}
-.char-card__lore li::before {
-  content: '\00B7';
-  position: absolute;
-  left: 0;
-  color: var(--text-dim);
-  font-size: 1.2em;
-  line-height: 1.3;
-}
